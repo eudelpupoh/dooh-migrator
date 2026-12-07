@@ -1,0 +1,12 @@
+ALTER TABLE screen
+    ADD COLUMN name VARCHAR(255) NOT NULL DEFAULT 'Unnamed';
+
+ALTER TABLE business
+    ADD COLUMN address VARCHAR(255),
+    ADD COLUMN city VARCHAR(128),
+    ADD COLUMN postal_code VARCHAR(16);
+
+ALTER TABLE client
+    ADD COLUMN address VARCHAR(255),
+    ADD COLUMN city VARCHAR(128),
+    ADD COLUMN postal_code VARCHAR(16);
