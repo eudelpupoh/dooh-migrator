@@ -4,7 +4,7 @@ Migraciones Flyway de la base de datos `dooh_admin`, en SQL plano. No es un proy
 
 ```
 sql/
-  V1__init.sql ... V19__link_budget_action_campaign_consumption.sql
+  V1__init.sql ... V23__create_scan_event.sql
 ```
 
 ## Uso
@@ -26,7 +26,7 @@ docker compose run --rm migrator repair
 ## Reglas
 
 - **No renombrar ni editar** un fichero ya aplicado: Flyway valida el checksum contra `flyway_schema_history` y fallará.
-- Ficheros nuevos: `V20__descripcion.sql`, `V21__...`, en orden creciente.
+- Ficheros nuevos: `V24__descripcion.sql`, `V25__...`, en orden creciente.
 - La versión de Flyway está fijada en la imagen (`11.7.2-alpine`, la misma que gestionaba Spring Boot 3.5.16). No cambiar de versión sin probar `validate` contra una copia de la base real.
 - Los finales de línea importan (checksum). Guardar los `.sql` en LF.
 - `admin-api` ya no lleva Flyway: si no se han aplicado las migraciones, la API falla al arrancar por `ddl-auto: validate`.
